@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CachaElPrecio.cl — Las mejores ofertas de Chile en tiempo real</title>
+<meta name="description" content="CachaElPrecio recopila todas las ofertas de Falabella, Ripley, Paris, Lider, Jumbo, Sodimac, Hites, La Polar, MercadoLibre, Unimarc y Corona en tiempo real." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#FF4D00;--dark:#0A0A0A;
+  --card-bg:#fff;--surface:#F4F4F2;--text:#0A0A0A;
+  --muted:#6B6B6B;--border:#E2E2DF;--tag-bg:#EFEFED;
+  --green:#1A7F4B;--orange:#F97316;--red:#E8222A;
+}
+@media(prefers-color-scheme:dark){
+  :root{--card-bg:#1C1C1E;--surface:#111;--text:#F5F5F3;--muted:#888;--border:#2A2A2A;--tag-bg:#222}
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--text);min-height:100vh}
+
+/* HEADER */
+.header{background:var(--dark);color:#fff;padding:0 20px;position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(0,0,0,.5)}
+.header-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:16px;height:62px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;line-height:1;cursor:pointer;display:flex;align-items:center;gap:2px;flex-shrink:0}
+.logo .cacha{color:#fff}.logo .el{color:var(--accent)}.logo .precio{color:#fff}.logo .tld{color:#555;font-size:13px;letter-spacing:0;align-self:flex-end;margin-bottom:3px}
+.search-wrap{flex:1;position:relative;max-width:600px}
+.search-wrap input{width:100%;background:#1C1C1C;border:1.5px solid #333;border-radius:10px;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;padding:9px 40px 9px 16px;outline:none;transition:border-color .2s}
+.search-wrap input:focus{border-color:var(--accent)}
+.search-wrap input::placeholder{color:#555}
+.search-wrap i{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#555;font-size:18px;pointer-events:none}
+.live-pill{display:flex;align-items:center;gap:7px;background:#161616;border:1px solid #2A2A2A;border-radius:20px;padding:7px 14px;font-size:11px;color:#aaa;white-space:nowrap;flex-shrink:0}
+.live-dot{width:8px;height:8px;background:#22C55E;border-radius:50%;animation:pulse 1.6s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.65)}}
+
+/* STORE STRIP */
+.store-strip{background:var(--card-bg);border-bottom:1px solid var(--border);padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.store-strip::-webkit-scrollbar{display:none}
+.stores-inner{max-width:1300px;margin:0 auto;display:flex;gap:5px;padding:9px 0}
+.store-btn{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;border:1.5px solid transparent;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;white-space:nowrap;background:var(--tag-bg);color:var(--text);transition:all .15s}
+.store-btn:hover{border-color:var(--accent)}
+.store-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.store-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* HERO */
+.hero{background:var(--dark);color:#fff;padding:26px 20px 24px;border-bottom:3px solid var(--accent)}
+.hero-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero-text h1{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;letter-spacing:1px}
+.hero-text h1 span{color:var(--accent)}
+.hero-text p{font-size:13px;color:#777;margin-top:6px;max-width:480px;line-height:1.5}
+.hero-stats{display:flex;gap:24px}
+.hstat{text-align:center}
+.hstat-val{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);line-height:1}
+.hstat-label{font-size:10px;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+/* TICKER */
+.ticker-wrap{background:var(--accent);overflow:hidden;padding:7px 0}
+.ticker-inner{display:flex;gap:52px;white-space:nowrap;animation:ticker 45s linear infinite;width:max-content}
+.ticker-item{font-size:12px;color:#fff;font-weight:500;display:flex;align-items:center;gap:8px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* UPDATE BAR */
+.update-bar{background:#0F0F0F;color:#666;font-size:11px;text-align:center;padding:5px;display:flex;align-items:center;justify-content:center;gap:6px;border-bottom:1px solid #1A1A1A}
+.update-bar.updating{color:#F59E0B}
+.update-bar.error{color:#E8222A}
+
+/* SITE */
+.site{max-width:1300px;margin:0 auto;padding:0 20px 60px}
+.stats-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:20px 0 0}
+.stat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.stat-value{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--text);margin-top:2px}
+.stat-value.accent{color:var(--accent)}
+.stat-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.section-header{display:flex;align-items:center;justify-content:space-between;padding:24px 0 12px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.5px;color:var(--text);display:flex;align-items:center;gap:8px}
+.section-title i{font-size:20px;color:var(--accent)}
+
+/* CATEGORIES */
+.cats{display:flex;gap:7px;flex-wrap:wrap}
+.cat-pill{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:22px;border:1.5px solid var(--border);font-size:12px;font-weight:500;cursor:pointer;background:var(--card-bg);color:var(--text);font-family:'DM Sans',sans-serif;transition:all .15s}
+.cat-pill:hover,.cat-pill.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.cat-pill i{font-size:14px}
+
+/* SORT */
+.sort-bar{display:flex;align-items:center;gap:7px;padding:12px 0 0;flex-wrap:wrap}
+.sort-label{font-size:12px;color:var(--muted)}
+.sort-btn{padding:5px 13px;border-radius:20px;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s}
+.sort-btn.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.filter-row{display:flex;align-items:center;gap:7px;padding:9px 0 0;flex-wrap:wrap}
+.filter-chip{padding:4px 12px;border-radius:8px;border:1px solid var(--border);background:var(--tag-bg);color:var(--text);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.filter-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px}
+.product-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s;position:relative;animation:fadeUp .4s ease both}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.11)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card-img{width:100%;aspect-ratio:1;background:#F8F8F8;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card-img img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .3s}
+.product-card:hover .card-img img{transform:scale(1.06)}
+.img-error{font-size:50px;display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#F8F8F8}
+
+/* Store badge sobre la imagen */
+.store-badge{position:absolute;bottom:7px;left:7px;background:#fff;border-radius:6px;padding:2px 7px 2px 5px;display:flex;align-items:center;gap:4px;box-shadow:0 1px 6px rgba(0,0,0,.14);z-index:2}
+.store-badge .sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.store-badge span{font-size:9px;font-weight:700;color:#111;letter-spacing:.2px}
+
+.badge{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.3px;color:#fff;z-index:2}
+.badge.sale{background:var(--accent)}.badge.hot{background:var(--orange)}.badge.new{background:var(--green)}
+.wishlist-btn{position:absolute;top:8px;right:8px;width:28px;height:28px;background:rgba(255,255,255,.93);border-radius:50%;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;transition:color .15s;z-index:2;color:#bbb}
+.wishlist-btn.liked,.wishlist-btn:hover{color:var(--accent)}
+
+.card-info{padding:10px 12px 13px}
+.card-name{font-size:12px;color:var(--text);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+.card-prices{display:flex;align-items:baseline;gap:6px;margin-top:6px;flex-wrap:wrap}
+.price-now{font-family:'Bebas Neue',sans-serif;font-size:21px;color:var(--accent)}
+.price-old{font-size:11px;color:var(--muted);text-decoration:line-through}
+.discount-pct{font-size:10px;font-weight:700;color:var(--green);background:#DCFCE7;padding:2px 5px;border-radius:4px}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.rating{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px}
+.rating i{color:#F59E0B;font-size:12px}
+.add-btn{background:var(--accent);color:#fff;border:none;border-radius:7px;padding:5px 11px;font-size:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s}
+.add-btn:hover{background:var(--red)}
+
+/* SKELETON */
+.loading-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px}
+.skeleton{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.skel-img{width:100%;aspect-ratio:1;background:linear-gradient(90deg,var(--tag-bg) 25%,var(--border) 50%,var(--tag-bg) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+.skel-line{height:11px;border-radius:6px;background:linear-gradient(90deg,var(--tag-bg) 25%,var(--border) 50%,var(--tag-bg) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;margin:11px 12px 5px}
+.skel-line.short{width:55%;margin-top:4px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* MISC */
+.count-badge{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;vertical-align:middle;margin-left:6px}
+.empty{text-align:center;padding:60px 16px;color:var(--muted);font-size:14px;grid-column:1/-1}
+.empty i{font-size:42px;display:block;margin-bottom:12px;opacity:.3}
+.toast{position:fixed;bottom:26px;right:26px;background:var(--dark);color:#fff;padding:11px 17px;border-radius:11px;font-size:13px;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(10px);transition:all .25s;z-index:999;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast i{color:#22C55E}
+.site-footer{text-align:center;padding:36px 0 12px;font-size:11px;color:var(--muted);border-top:1px solid var(--border);margin-top:40px;line-height:2.2}
+.brand-footer{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--text);letter-spacing:.5px}
+.brand-footer span{color:var(--accent)}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:900px){.stats-bar{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.stats-bar{grid-template-columns:repeat(2,1fr)}.products-grid,.loading-grid{grid-template-columns:repeat(2,1fr)}.hero-stats{display:none}}
+@media(max-width:480px){.logo{font-size:20px}.hero-text h1{font-size:28px}}
+</style>
+</head>
+<body>
+
+<div class="update-bar" id="updateBar">
+  <i class="ti ti-clock" style="font-size:13px"></i>
+  <span id="updateBarText">Conectando con las tiendas...</span>
+</div>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" onclick="resetFilters()">
+      <span class="cacha">Cacha</span><span class="el">El</span><span class="precio">Precio</span><span class="tld">.cl</span>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Busca en Falabella, Ripley, Lider, Jumbo y más..." autocomplete="off" />
+      <i class="ti ti-search"></i>
+    </div>
+    <div class="live-pill"><div class="live-dot"></div>EN VIVO</div>
+  </div>
+</header>
+
+<nav class="store-strip">
+  <div class="stores-inner" id="storeStrip">
+    <button class="store-btn active" onclick="filterByStore('all',this)"><div class="store-dot" style="background:var(--accent)"></div>Todas</button>
+    <button class="store-btn" onclick="filterByStore('Falabella',this)"><div class="store-dot" style="background:#8B0000"></div>Falabella</button>
+    <button class="store-btn" onclick="filterByStore('Ripley',this)"><div class="store-dot" style="background:#0033A0"></div>Ripley</button>
+    <button class="store-btn" onclick="filterByStore('Paris',this)"><div class="store-dot" style="background:#003DA5"></div>Paris</button>
+    <button class="store-btn" onclick="filterByStore('Lider',this)"><div class="store-dot" style="background:#0057A8"></div>Lider</button>
+    <button class="store-btn" onclick="filterByStore('Jumbo',this)"><div class="store-dot" style="background:#E8222A"></div>Jumbo</button>
+    <button class="store-btn" onclick="filterByStore('Sodimac',this)"><div class="store-dot" style="background:#E8222A"></div>Sodimac</button>
+    <button class="store-btn" onclick="filterByStore('Hites',this)"><div class="store-dot" style="background:#F59E0B"></div>Hites</button>
+    <button class="store-btn" onclick="filterByStore('La Polar',this)"><div class="store-dot" style="background:#7C3AED"></div>La Polar</button>
+    <button class="store-btn" onclick="filterByStore('MercadoLibre',this)"><div class="store-dot" style="background:#FFE600"></div>MercadoLibre</button>
+    <button class="store-btn" onclick="filterByStore('Unimarc',this)"><div class="store-dot" style="background:#E8222A"></div>Unimarc</button>
+    <button class="store-btn" onclick="filterByStore('Corona',this)"><div class="store-dot" style="background:#FFB100"></div>Corona</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Cacha el mejor<br><span>precio de Chile</span></h1>
+      <p>Monitoreamos 11 tiendas cada 5 minutos — Falabella, Ripley, Paris, Lider, Jumbo, Sodimac, Hites, La Polar, MercadoLibre, Unimarc y Corona. Fotos y precios reales.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-val" id="heroTotal">—</div><div class="hstat-label">Ofertas</div></div>
+      <div class="hstat"><div class="hstat-val">11</div><div class="hstat-label">Tiendas</div></div>
+      <div class="hstat"><div class="hstat-val" id="heroAvg">—</div><div class="hstat-label">Ahorro prom.</div></div>
+      <div class="hstat"><div class="hstat-val" id="heroMax">—</div><div class="hstat-label">Max desc.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-inner" id="tickerInner">
+    <span class="ticker-item"><i class="ti ti-flame"></i>Scrapeando 11 tiendas de Chile en tiempo real...</span>
+    <span class="ticker-item"><i class="ti ti-bolt"></i>Falabella · Ripley · Paris · Lider · Jumbo · Sodimac · Hites · La Polar · MercadoLibre · Unimarc · Corona</span>
+    <span class="ticker-item"><i class="ti ti-flame"></i>Scrapeando 11 tiendas de Chile en tiempo real...</span>
+    <span class="ticker-item"><i class="ti ti-bolt"></i>Falabella · Ripley · Paris · Lider · Jumbo · Sodimac · Hites · La Polar · MercadoLibre · Unimarc · Corona</span>
+  </div>
+</div>
+
+<main class="site">
+  <div class="stats-bar">
+    <div class="stat-card"><div class="stat-label">Ofertas activas</div><div class="stat-value accent" id="statTotal">—</div><div class="stat-sub" id="statSub">cargando...</div></div>
+    <div class="stat-card"><div class="stat-label">Ahorro promedio</div><div class="stat-value accent" id="statAvg">—</div><div class="stat-sub">vs. precio normal</div></div>
+    <div class="stat-card"><div class="stat-label">Mayor descuento</div><div class="stat-value accent" id="statMax">—</div><div class="stat-sub" id="statMaxStore">hoy</div></div>
+    <div class="stat-card"><div class="stat-label">Tiendas</div><div class="stat-value">11</div><div class="stat-sub">cada 5 minutos</div></div>
+    <div class="stat-card"><div class="stat-label">Última actualización</div><div class="stat-value" style="font-size:16px;margin-top:6px" id="statTime">—</div><div class="stat-sub">auto-refresh activo</div></div>
+  </div>
+
+  <div class="section-header" style="padding-top:22px;padding-bottom:6px">
+    <div class="section-title"><i class="ti ti-category"></i>Categorías</div>
+  </div>
+  <div class="cats">
+    <button class="cat-pill active" onclick="filterByCat('all',this)"><i class="ti ti-layout-grid"></i>Todo</button>
+    <button class="cat-pill" onclick="filterByCat('TV',this)"><i class="ti ti-device-tv"></i>TV & Audio</button>
+    <button class="cat-pill" onclick="filterByCat('Computación',this)"><i class="ti ti-device-laptop"></i>Computación</button>
+    <button class="cat-pill" onclick="filterByCat('Telefonía',this)"><i class="ti ti-device-mobile"></i>Telefonía</button>
+    <button class="cat-pill" onclick="filterByCat('Electrohogar',this)"><i class="ti ti-home-eco"></i>Electrohogar</button>
+    <button class="cat-pill" onclick="filterByCat('Gaming',this)"><i class="ti ti-device-gamepad-2"></i>Gaming</button>
+    <button class="cat-pill" onclick="filterByCat('Moda',this)"><i class="ti ti-shirt"></i>Moda</button>
+    <button class="cat-pill" onclick="filterByCat('Supermercado',this)"><i class="ti ti-shopping-cart"></i>Súper</button>
+    <button class="cat-pill" onclick="filterByCat('Hogar',this)"><i class="ti ti-sofa"></i>Hogar</button>
+    <button class="cat-pill" onclick="filterByCat('Ofertas',this)"><i class="ti ti-tag"></i>Ofertas</button>
+  </div>
+
+  <div class="sort-bar">
+    <span class="sort-label">Ordenar:</span>
+    <button class="sort-btn active" onclick="setSortActive('discount',this)">Mayor descuento</button>
+    <button class="sort-btn" onclick="setSortActive('price_asc',this)">Menor precio</button>
+    <button class="sort-btn" onclick="setSortActive('price_desc',this)">Mayor precio</button>
+    <button class="sort-btn" onclick="setSortActive('rating',this)">Mejor valorados</button>
+    <button class="sort-btn" onclick="setSortActive('newest',this)">Más recientes</button>
+  </div>
+  <div class="filter-row">
+    <span class="sort-label">Descuento mínimo:</span>
+    <button class="filter-chip" onclick="setDiscountActive(0,this)">Todos</button>
+    <button class="filter-chip" onclick="setDiscountActive(15,this)">-15%+</button>
+    <button class="filter-chip active" onclick="setDiscountActive(30,this)">-30%+</button>
+    <button class="filter-chip" onclick="setDiscountActive(50,this)">-50%+</button>
+    <button class="filter-chip" onclick="setDiscountActive(60,this)">-60%+</button>
+  </div>
+
+  <div class="section-header">
+    <div class="section-title"><i class="ti ti-flame"></i>Ofertas del momento <span class="count-badge" id="countBadge">...</span></div>
+    <button class="sort-btn" onclick="forceRefresh()" id="refreshBtn"><i class="ti ti-refresh" style="font-size:12px;margin-right:3px"></i>Actualizar</button>
+  </div>
+  <div id="productsContainer">
+    <div class="loading-grid" id="skeletonGrid">
+      ${Array(16).fill('<div class="skeleton"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>').join('')}
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="brand-footer">Cacha<span>El</span>Precio<span style="color:var(--muted);font-size:13px">.cl</span></div>
+    <div>La mejor plataforma de ofertas de Chile 🇨🇱</div>
+    <div>Falabella · Ripley · Paris · Lider · Jumbo · Sodimac · Hites · La Polar · MercadoLibre · Unimarc · Corona</div>
+    <div>Actualización automática cada 5 minutos · Precios en pesos chilenos (CLP)</div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <i class="ti ti-check"></i><span id="toastMsg"></span>
+</div>
+
+<script>
+const STORE_COLORS = {
+  'Falabella':'#8B0000','Ripley':'#0033A0','Paris':'#003DA5',
+  'Lider':'#0057A8','Jumbo':'#E8222A','Sodimac':'#E8222A',
+  'Hites':'#F59E0B','La Polar':'#7C3AED','MercadoLibre':'#FFE600',
+  'Unimarc':'#E8222A','Corona':'#FFB100',
+};
+const STORE_FG = { 'MercadoLibre':'#333' };
+
+const state = {
+  store:'all', category:'all', sort:'discount',
+  minDiscount:30, q:'', allProducts:[], liked:new Set(),
+};
+
+const API = window.location.origin;
+
+function fmt(n){ return '$' + Math.round(n).toLocaleString('es-CL'); }
+function timeAgo(iso){
+  if(!iso) return '—';
+  const m = Math.floor((Date.now()-new Date(iso).getTime())/60000);
+  if(m<1) return 'ahora mismo';
+  if(m<60) return `hace ${m} min`;
+  return `hace ${Math.floor(m/60)}h`;
+}
+
+async function fetchProducts(){
+  const p = new URLSearchParams({ sort:state.sort, minDiscount:state.minDiscount, limit:300 });
+  if(state.store!=='all')    p.set('store', state.store);
+  if(state.category!=='all') p.set('category', state.category);
+  if(state.q)                p.set('q', state.q);
+  const r = await fetch(`${API}/api/products?${p}`);
+  if(!r.ok) throw new Error('API error');
+  return r.json();
+}
+
+async function fetchStats(){
+  const r = await fetch(`${API}/api/stats`);
+  return r.ok ? r.json() : null;
+}
+
+function getFiltered(){
+  let list = [...state.allProducts];
+  const q = state.q.toLowerCase();
+  if(q) list = list.filter(p => p.name.toLowerCase().includes(q));
+  return list;
+}
+
+function renderProducts(products){
+  const container = document.getElementById('productsContainer');
+  document.getElementById('countBadge').textContent = products.length.toLocaleString('es-CL');
+  if(!products.length){
+    container.innerHTML = '<div class="products-grid"><div class="empty"><i class="ti ti-search-off"></i>No se encontraron ofertas.<br>Prueba otro filtro o espera la próxima actualización.</div></div>';
+    return;
+  }
+  const html = products.map((p,i) => {
+    const d = p.discount || 0;
+    const bl = d>=40 ? '🔥 HOT' : d>=20 ? `−${d}%` : '✨ NUEVO';
+    const bc = d>=40 ? 'hot' : d>=20 ? 'sale' : 'new';
+    const lk = state.liked.has(p.id);
+    const sc = STORE_COLORS[p.store] || '#555';
+    const fg = STORE_FG[p.store] || '#111';
+    return `<article class="product-card" style="animation-delay:${Math.min(i,24)*0.028}s" onclick="openProduct('${p.productUrl}')">
+      <div class="card-img">
+        <img src="${p.image}" alt="${p.name.replace(/"/g,'&quot;')}" loading="lazy"
+          onerror="this.onerror=null;this.parentNode.innerHTML='<div class=img-error>🏷️</div>'" />
+        <div class="badge ${bc}">${bl}</div>
+        <button class="wishlist-btn${lk?' liked':''}" onclick="toggleLike(event,'${p.id}')" aria-label="Favorito">
+          <i class="ti ti-heart" style="font-size:14px;color:${lk?'var(--accent)':'#bbb'}"></i>
+        </button>
+        <div class="store-badge">
+          <div class="sdot" style="background:${sc}"></div>
+          <span style="color:${fg}">${p.store}</span>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-name">${p.name}</div>
+        <div class="card-prices">
+          <span class="price-now">${fmt(p.price)}</span>
+          ${p.originalPrice>p.price?`<span class="price-old">${fmt(p.originalPrice)}</span>`:''}
+          ${d>0?`<span class="discount-pct">−${d}%</span>`:''}
+        </div>
+        <div class="card-footer">
+          <div class="rating">
+            ${p.rating>0?`<i class="ti ti-star-filled"></i>${p.rating.toFixed(1)}`:'<i class="ti ti-star"></i>Sin rating'}
+          </div>
+          <button class="add-btn" onclick="openProduct(event,'${p.productUrl}')">Ver oferta</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  container.innerHTML = `<div class="products-grid">${html}</div>`;
+}
+
+async function loadData(skeleton=false){
+  if(skeleton){
+    document.getElementById('productsContainer').innerHTML = `<div class="loading-grid">${Array(16).fill('<div class="skeleton"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>').join('')}</div>`;
+  }
+  try {
+    const [dataRes, statsRes] = await Promise.all([fetchProducts(), fetchStats()]);
+    state.allProducts = dataRes.products || [];
+    renderProducts(getFiltered());
+
+    if(statsRes){
+      ['statTotal','heroTotal'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=statsRes.totalProducts.toLocaleString('es-CL'); });
+      ['statAvg','heroAvg'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=statsRes.avgDiscount+'%'; });
+      ['statMax','heroMax'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=statsRes.maxDiscount+'%'; });
+    }
+
+    // Ticker dinámico
+    if(state.allProducts.length>0){
+      const top = state.allProducts.slice(0,10);
+      const icons = ['ti-flame','ti-bolt','ti-tag','ti-star'];
+      const t = top.map((p,i)=>`<span class="ticker-item"><i class="ti ${icons[i%4]}"></i>${p.name.substring(0,38)} — ${p.store} — ${fmt(p.price)} · −${p.discount}%</span>`).join('');
+      document.getElementById('tickerInner').innerHTML = t+t;
+    }
+
+    // Stats extras
+    const tEl = document.getElementById('statTime');
+    if(tEl) tEl.textContent = timeAgo(dataRes.lastUpdated);
+    const subEl = document.getElementById('statSub');
+    if(subEl) subEl.textContent = `en ${Object.keys(STORE_COLORS).length} tiendas`;
+
+    setUpdateBar(false, dataRes.lastUpdated);
+  } catch(err){
+    console.error(err);
+    document.getElementById('productsContainer').innerHTML = '<div class="products-grid"><div class="empty"><i class="ti ti-wifi-off"></i>No se pudo conectar al servidor.<br>Asegúrate de que <b>node server.js</b> esté corriendo.</div></div>';
+    setUpdateBar(false, null, true);
+  }
+}
+
+function setUpdateBar(updating, lastUpdated, error=false){
+  const bar=document.getElementById('updateBar');
+  const txt=document.getElementById('updateBarText');
+  bar.className = error?'update-bar error':updating?'update-bar updating':'update-bar';
+  txt.textContent = error
+    ? '❌ Sin conexión al servidor — ¿Está corriendo node server.js?'
+    : updating ? '🔄 Actualizando ofertas de las 11 tiendas...'
+    : `✅ Datos actualizados ${timeAgo(lastUpdated)} · próxima actualización en 5 min`;
+}
+
+function filterByStore(s,b){ state.store=s; document.querySelectorAll('.store-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); loadData(true); }
+function filterByCat(c,b){ state.category=c; document.querySelectorAll('.cat-pill').forEach(x=>x.classList.remove('active')); b.classList.add('active'); loadData(true); }
+function setSortActive(s,b){ state.sort=s; document.querySelectorAll('.sort-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); loadData(false); }
+function setDiscountActive(p,b){ state.minDiscount=p; document.querySelectorAll('.filter-chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); loadData(false); }
+
+function resetFilters(){
+  state.store='all';state.category='all';state.sort='discount';state.minDiscount=30;state.q='';
+  document.getElementById('searchInput').value='';
+  document.querySelectorAll('.store-btn').forEach((x,i)=>x.classList.toggle('active',i===0));
+  document.querySelectorAll('.cat-pill').forEach((x,i)=>x.classList.toggle('active',i===0));
+  document.querySelectorAll('.sort-btn').forEach((x,i)=>x.classList.toggle('active',i===0));
+  document.querySelectorAll('.filter-chip').forEach((x,i)=>x.classList.toggle('active',i===2));
+  loadData(true);
+}
+
+async function forceRefresh(){
+  const btn=document.getElementById('refreshBtn');
+  btn.disabled=true;
+  btn.innerHTML='<i class="ti ti-loader-2" style="font-size:12px;margin-right:3px;animation:spin 1s linear infinite"></i>Actualizando...';
+  setUpdateBar(true,null);
+  try{
+    await fetch(`${API}/api/refresh`,{method:'POST'});
+    showToast('🔄 Scraping iniciado — espera ~15 segundos...');
+    setTimeout(()=>loadData(true),15000);
+  }catch(e){ showToast('❌ Error al conectar con el servidor'); }
+  setTimeout(()=>{ btn.disabled=false; btn.innerHTML='<i class="ti ti-refresh" style="font-size:12px;margin-right:3px"></i>Actualizar'; },16000);
+}
+
+function openProduct(e,url){
+  if(typeof e==='string'){ window.open(e,'_blank'); return; }
+  e.stopPropagation(); window.open(url,'_blank');
+}
+
+function toggleLike(e,id){
+  e.stopPropagation();
+  state.liked.has(id)?(state.liked.delete(id),showToast('Eliminado de favoritos')):(state.liked.add(id),showToast('❤️ Guardado en favoritos'));
+  renderProducts(getFiltered());
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+let searchTimer;
+document.getElementById('searchInput').addEventListener('input',e=>{
+  clearTimeout(searchTimer);
+  state.q=e.target.value;
+  searchTimer=setTimeout(()=>{ if(state.q.length===0||state.q.length>=2) renderProducts(getFiltered()); },300);
+});
+
+// Init
+loadData(true);
+setInterval(()=>loadData(false), 5*60*1000);
+</script>
+</body>
+</html>
